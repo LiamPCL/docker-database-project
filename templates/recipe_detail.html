@@ -1,47 +1,14 @@
 {% extends "base.html" %}
-{% block title %}{{ recipe.name }}{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
-  <a href="{{ url_for('recipes') }}">&larr; Back to recipes</a>
-  <div class="d-flex gap-2">
-    <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">Print recipe card</button>
-    {% if can_edit %}<a class="btn btn-bb btn-sm" href="{{ url_for('edit_recipe', recipe_id=recipe.recipe_id) }}">Edit</a>{% endif %}
-  </div>
-</div>
-<article class="card card-body">
-  <div class="d-flex flex-wrap justify-content-between gap-2">
-    <div>
-      <h1 class="h3 page-title mb-1">{{ recipe.name }}</h1>
-      <p class="text-muted mb-2">{{ recipe.description }}</p>
-    </div>
-    <div><span class="badge badge-{{ recipe.status }} fs-6">{{ recipe.status|title }}</span></div>
-  </div>
-  <dl class="row small mb-0">
-    <dt class="col-6 col-md-2">Category</dt><dd class="col-6 col-md-2">{{ recipe.category.name if recipe.category else "None" }}</dd>
-    <dt class="col-6 col-md-2">Servings</dt><dd class="col-6 col-md-2">{{ recipe.servings or "" }}</dd>
-    <dt class="col-6 col-md-2">Prep / Cook</dt><dd class="col-6 col-md-2">{{ recipe.prep_time_min or 0 }} / {{ recipe.cook_time_min or 0 }} min</dd>
-    <dt class="col-6 col-md-2">Created by</dt><dd class="col-6 col-md-2">{{ recipe.author.name if recipe.author else "" }}</dd>
-    <dt class="col-6 col-md-2">Last updated</dt><dd class="col-6 col-md-4">{{ recipe.updated_at.strftime("%b %d, %Y") if recipe.updated_at else "" }}</dd>
-  </dl>
-  <hr>
-  <div class="row g-4">
-    <div class="col-md-5">
-      <h2 class="h5">Ingredients</h2>
-      {% if recipe.ingredient_links %}
-      <table class="table table-sm">
-        <thead><tr><th scope="col">Ingredient</th><th scope="col" class="text-end">Amount</th></tr></thead>
-        <tbody>{% for li in recipe.ingredient_links|sort(attribute='ingredient.name') %}
-          <tr><td>{{ li.ingredient.name }}</td><td class="text-end">{{ li.quantity_text }} {{ li.unit }}</td></tr>
-        {% endfor %}</tbody>
-      </table>
-      {% else %}<p class="text-muted">No ingredients yet.</p>{% endif %}
-    </div>
-    <div class="col-md-7">
-      <h2 class="h5">Steps</h2>
-      {% if recipe.steps %}
-      <ol>{% for s in recipe.steps %}<li class="mb-2">{{ s.instruction }}</li>{% endfor %}</ol>
-      {% else %}<p class="text-muted">No steps yet.</p>{% endif %}
-    </div>
-  </div>
-</article>
+<h1>{{ recipe.name }}</h1>
+<p>{{ recipe.description or "" }}</p>
+<h2>Ingredients</h2>
+<ul>
+  {% for li in recipe.ingredient_links %}<li>{{ li.quantity_text }} {{ li.unit }} {{ li.ingredient.name }}</li>{% endfor %}
+</ul>
+<h2>Steps</h2>
+<ol>
+  {% for s in recipe.steps %}<li>{{ s.instruction }}</li>{% endfor %}
+</ol>
+<p><a href="{{ url_for('edit_recipe', recipe_id=recipe.recipe_id) }}">Edit this recipe</a></p>
 {% endblock %}

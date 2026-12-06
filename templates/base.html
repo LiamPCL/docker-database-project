@@ -3,58 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Recipes{% endblock %} | Byte Bistro</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>Byte Bistro</title>
   <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to main content</a>
-  <nav class="navbar navbar-expand-lg navbar-dark bb-nav" aria-label="Main navigation">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="{{ url_for('recipes') }}">Byte Bistro</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
-              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="nav">
-        <ul class="navbar-nav me-auto">
-          {% set ep = request.endpoint %}
-          <li class="nav-item"><a class="nav-link {% if ep in ['recipes','recipe_detail','edit_recipe'] %}active{% endif %}" href="{{ url_for('recipes') }}">Recipes</a></li>
-          {% if can_edit %}
-          <li class="nav-item"><a class="nav-link {% if ep == 'new_recipe' %}active{% endif %}" href="{{ url_for('new_recipe') }}">Add Recipe</a></li>
-          {% endif %}
-          <li class="nav-item"><a class="nav-link {% if ep in ['ingredients','edit_ingredient'] %}active{% endif %}" href="{{ url_for('ingredients') }}">Ingredients</a></li>
-          <li class="nav-item"><a class="nav-link {% if ep == 'report' %}active{% endif %}" href="{{ url_for('report') }}">Report</a></li>
-        </ul>
-        <form method="post" action="{{ url_for('switch_user') }}" class="d-flex align-items-center gap-2">
-          <label for="user_id" class="text-white small mb-0 text-nowrap">Signed in as</label>
-          <select id="user_id" name="user_id" class="form-select form-select-sm" onchange="this.form.submit()">
-            {% for u in all_users %}
-            <option value="{{ u.user_id }}" {% if me and u.user_id == me.user_id %}selected{% endif %}>{{ u.name }} ({{ u.role_label }})</option>
-            {% endfor %}
-          </select>
-          <noscript><button class="btn btn-sm btn-light">Switch</button></noscript>
-        </form>
-      </div>
-    </div>
+  <nav>
+    <b>Byte Bistro</b> |
+    <a href="{{ url_for('recipes') }}">Recipes</a> |
+    <a href="{{ url_for('new_recipe') }}">Add Recipe</a> |
+    <a href="{{ url_for('ingredients') }}">Ingredients</a>
   </nav>
-
-  <main id="main" class="container py-4">
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% for cat, msg in messages %}
-      <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">
-        {{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      </div>
-      {% endfor %}
-    {% endwith %}
-    {% if not can_edit %}
-    <div class="alert alert-secondary py-2 small" role="status">You are signed in as staff, so recipes are view only.</div>
-    {% endif %}
+  <main>
     {% block content %}{% endblock %}
   </main>
-
-  <footer class="text-center small text-muted py-4">Byte Bistro Recipe Database · IS 202 Group 1</footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  {% block scripts %}{% endblock %}
 </body>
 </html>
