@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Ingredients{% endblock %}
+{% block content %}
+<h1 class="h3 page-title mb-3">Ingredients</h1>
+<div class="row g-4">
+  {% if can_edit %}
+  <div class="col-md-4">
+    <form method="post" class="card card-body">
+      <h2 class="h5">Add an ingredient</h2>
+      <label for="name" class="form-label">Ingredient name</label>
+      <input id="name" name="name" class="form-control mb-3" required maxlength="100" placeholder="e.g. Basil">
+      <button class="btn btn-bb">Add Ingredient</button>
+    </form>
+  </div>
+  {% endif %}
+  <div class="{{ 'col-md-8' if can_edit else 'col-12' }}">
+    <div class="card table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th scope="col">Ingredient</th><th scope="col">Used in recipes</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+        <tbody>
+        {% for ing, used in rows %}
+          <tr><td>{{ ing.name }}</td><td>{{ used }}</td>
+            <td class="text-end">{% if can_edit %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_ingredient', ingredient_id=ing.ingredient_id) }}">Edit</a>{% endif %}
+              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('recipes', q=ing.name) }}">Find recipes</a></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

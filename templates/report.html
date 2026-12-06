@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Recipe Report{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 page-title mb-0">Recipe Summary Report</h1>
+  <button class="btn btn-outline-secondary btn-sm no-print" onclick="window.print()">Print report</button>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="card card-body"><div class="stat">{{ recipes|length }}</div><div class="text-muted small">Total recipes</div></div></div>
+  {% for s, n in by_status.items() %}
+  <div class="col-6 col-md-3"><div class="card card-body"><div class="stat">{{ n }}</div><div class="text-muted small">{{ s|title }}</div></div></div>
+  {% endfor %}
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card card-body">
+      <h2 class="h5">Recipes by category</h2>
+      <table class="table table-sm mb-2"><tbody>
+        {% for name, n in by_category %}<tr><td>{{ name }}</td><td class="text-end">{{ n }}</td></tr>{% endfor %}
+      </tbody></table>
+      <p class="small text-muted mb-0">{{ ingredient_count }} ingredients on file</p>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead><tr><th scope="col">Recipe</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Ingredients</th><th scope="col">Steps</th><th scope="col">Time</th></tr></thead>
+        <tbody>{% for r in recipes %}
+          <tr><td><a href="{{ url_for('recipe_detail', recipe_id=r.recipe_id) }}">{{ r.name }}</a></td>
+            <td>{{ r.category.name if r.category else "" }}</td>
+            <td><span class="badge badge-{{ r.status }}">{{ r.status|title }}</span></td>
+            <td>{{ r.ingredient_links|length }}</td><td>{{ r.steps|length }}</td><td>{{ r.total_time }} min</td></tr>
+        {% endfor %}</tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

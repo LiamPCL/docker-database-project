@@ -1,0 +1,30 @@
+# Run the app and a PostgreSQL 15 database together on your own computer:
+#   docker compose up --build
+# Then open http://localhost:8000
+services:
+  db:
+    image: postgres:15
+    container_name: byte_bistro_db
+    environment:
+      POSTGRES_DB: projectdb
+      POSTGRES_USER: student
+      POSTGRES_PASSWORD: student123
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: byte_bistro_web
+    environment:
+      DATABASE_URL: postgresql://student:student123@db:5432/projectdb
+      SECRET_KEY: change-me
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    restart: on-failure
+
+volumes:
+  db_data:
